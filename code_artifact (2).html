@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنفوجرافيك مدارس منارات الجزيرة الأهلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #023e8a 0%, #0077b6 100%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background-color: #caf0f8;
+            color: #0077b6;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- 
+    [HTML Comment: Palette Selection] 
+    Chosen Palette: "Brilliant Blues & Vibrant Accents"
+    Primary: #023e8a, Secondary: #0077b6, Accent: #f9c74f, Highlight: #f94144
+    -->
+
+    <!-- 
+    [HTML Comment: Narrative & Structure Plan]
+    1. Hero Section: Introduction and School Identity.
+    2. Core Statistics: Quick glance at foundation.
+    3. Educational Stages: Distribution of stages.
+    4. Facilities & Environment: Grid layout of amenities.
+    5. Success & Achievements: General performance and discipline metrics.
+    6. Future & Contact: Commitment and updated contact info.
+    -->
+
+    <!-- 
+    [HTML Comment: Visualization Choices]
+    - Foundation Stats (Inform): Single Big Number for 1437H.
+    - Educational Stages (Compare): Chart.js Donut for stage distribution.
+    - Achievement History (Change): Chart.js Bar Chart focusing on general excellence.
+    - Values Section (Inform): Replaced fee card with core educational values.
+    - NO SVG and NO MERMAID JS were used. All diagrams use HTML/CSS.
+    -->
+
+    <!-- Hero Section -->
+    <header class="hero-gradient text-white py-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4">مدارس منارات الجزيرة الأهلية</h1>
+            <p class="text-xl md:text-2xl font-light opacity-90">صرح تعليمي رائد في محافظة تيماء، يغرس القيم ويبني التميز</p>
+            <div class="mt-10 flex flex-wrap justify-center gap-6">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 w-40">
+                    <span class="block text-3xl font-bold">1437</span>
+                    <span class="text-sm">عام التأسيس (هـ)</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 w-40">
+                    <span class="block text-3xl font-bold">بنين</span>
+                    <span class="text-sm">الفئة المستهدفة</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Intro Paragraph -->
+        <section class="mb-16 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-blue-900 underline decoration-yellow-400 underline-offset-8">رسالتنا التعليمية</h2>
+            <p class="text-lg leading-relaxed text-slate-600">
+                تسعى مدارسنا لتوفير بيئة تعليمية آمنة ومحفزة تساهم في اكتشاف مواهب الطلاب وتنميتها. نركز على جودة المخرجات التعليمية من خلال كوادر تربوية متميزة وتقنيات تعليمية حديثة تواكب تطلعات رؤية المملكة.
+            </p>
+        </section>
+
+        <!-- Data Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            
+            <!-- Card 1: Educational Focus -->
+            <div class="bg-white rounded-2xl p-8 card-shadow flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 flex items-center text-blue-800">
+                        <span class="ml-3">🎓</span> المراحل الدراسية
+                    </h3>
+                    <p class="mb-6 text-slate-600">نقدم خدماتنا التعليمية للمرحلتين الابتدائية والمتوسطة، مع تطبيق برامج إثرائية متخصصة تدعم القدرات الذهنية والمهارية للطلاب.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="stagesChart"></canvas>
+                </div>
+                <p class="text-xs text-slate-400 mt-4 text-center">توزيع الاهتمام الأكاديمي والنشاط الصفي.</p>
+            </div>
+
+            <!-- Card 2: Achievements -->
+            <div class="bg-white rounded-2xl p-8 card-shadow flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 flex items-center text-blue-800">
+                        <span class="ml-3">🏆</span> معايير التميز
+                    </h3>
+                    <p class="mb-6 text-slate-600">نفتخر بمستويات مرتفعة في نسب التفوق الدراسي والالتزام بالضوابط المدرسية، مما يعكس جدية الطلاب وتفاني الطاقم التعليمي.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="achievementsChart"></canvas>
+                </div>
+                <p class="text-xs text-slate-400 mt-4 text-center">مؤشرات الأداء العام والتميز الطلابي.</p>
+            </div>
+
+            <!-- Card 3: Facilities -->
+            <div class="bg-white rounded-2xl p-8 card-shadow md:col-span-2">
+                <h3 class="text-2xl font-bold mb-8 text-center text-blue-800">مرافق تعليمية متطورة</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="flex flex-col items-center text-center p-4 rounded-xl border border-slate-100 hover:bg-blue-50 transition-colors">
+                        <div class="icon-box mb-3">💻</div>
+                        <h4 class="font-bold">فصول ذكية</h4>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 rounded-xl border border-slate-100 hover:bg-blue-50 transition-colors">
+                        <div class="icon-box mb-3">🧪</div>
+                        <h4 class="font-bold">مختبرات علمية</h4>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 rounded-xl border border-slate-100 hover:bg-blue-50 transition-colors">
+                        <div class="icon-box mb-3">📚</div>
+                        <h4 class="font-bold">مركز مصادر تعلم</h4>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 rounded-xl border border-slate-100 hover:bg-blue-50 transition-colors">
+                        <div class="icon-box mb-3">⚽</div>
+                        <h4 class="font-bold">ساحات رياضية</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Replaced Fees with Core Values -->
+            <div class="bg-white rounded-2xl p-8 card-shadow">
+                <h3 class="text-2xl font-bold mb-4 text-blue-800">القيم الجوهرية</h3>
+                <p class="mb-6 text-slate-600">ترتكز العملية التربوية في مدارسنا على مجموعة من القيم التي تضمن بناء شخصية الطالب المتكاملة.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center ml-4 font-bold">١</div>
+                        <span class="font-medium">الانضباط والمسؤولية</span>
+                    </div>
+                    <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                        <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center ml-4 font-bold">٢</div>
+                        <span class="font-medium">الابتكار والتميز الأكاديمي</span>
+                    </div>
+                    <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                        <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center ml-4 font-bold">٣</div>
+                        <span class="font-medium">غرس القيم الإسلامية والوطنية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Discipline Plot (Updated text) -->
+            <div class="bg-white rounded-2xl p-8 card-shadow">
+                <h3 class="text-2xl font-bold mb-4 text-blue-800">بيئة النمو والانضباط</h3>
+                <div id="disciplinePlot" class="w-full h-64"></div>
+                <p class="text-sm text-slate-600 mt-2">نعمل باستمرار على تعزيز ثقافة الانضباط المدرسي، حيث نلاحظ تحسناً مستمراً في معدلات الحضور والمشاركة الطلابية الإيجابية.</p>
+            </div>
+
+        </div>
+
+        <!-- Contact Section (Updated Location) -->
+        <section class="mt-16 bg-blue-900 rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-4">تواصل معنا</h2>
+                <p class="text-blue-100 mb-6">يسعدنا استقبال استفساراتكم وزيارتكم خلال أوقات الدوام الرسمي من الأحد إلى الخميس.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <div class="bg-white/20 p-2 rounded-lg ml-4">📍</div>
+                        <span>تبوك - تيماء - حي الربوة</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-white/20 p-2 rounded-lg ml-4">📞</div>
+                        <span dir="ltr">0144631333 / 0593333428</span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/3 bg-white text-blue-900 p-8 rounded-2xl shadow-2xl text-center">
+                <div class="text-5xl mb-4">🏫</div>
+                <h3 class="text-2xl font-bold mb-2">كن جزءاً من مسيرتنا</h3>
+                <p class="text-slate-600 mb-6">بادر بالتسجيل لضمان مقعد تعليمي متميز</p>
+                <button class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-3 px-8 rounded-xl transition-all">طلب تسجيل</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-500 text-sm">
+        <p>© 2024 مدارس منارات الجزيرة الأهلية - تيماء</p>
+    </footer>
+
+    <script>
+        // Label Wrapping Utility Function
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        // Shared Tooltip Config
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // 1. Stages Chart (Donut)
+        const ctxStages = document.getElementById('stagesChart').getContext('2d');
+        new Chart(ctxStages, {
+            type: 'doughnut',
+            data: {
+                labels: [wrapLabel('المرحلة الابتدائية'), wrapLabel('المرحلة المتوسطة')],
+                datasets: [{
+                    data: [65, 35],
+                    backgroundColor: ['#023e8a', '#f9c74f'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // 2. Achievements Chart (Bar - Updated labels)
+        const ctxAch = document.getElementById('achievementsChart').getContext('2d');
+        new Chart(ctxAch, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('نسب التفوق الدراسي'), wrapLabel('الانضباط الطلابي العام'), wrapLabel('المشاركة في موهبة')],
+                datasets: [{
+                    label: 'النسبة المئوية (%)',
+                    data: [98, 99, 92],
+                    backgroundColor: ['#0077b6', '#0096c7', '#00b4d8'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 110 }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // 3. Discipline Plot (Plotly Canvas/WebGL)
+        const trace = {
+            x: ['المستوى الأول', 'المستوى الثاني', 'المستوى الحالي'],
+            y: [85, 92, 99],
+            mode: 'lines+markers',
+            type: 'scatter',
+            line: { color: '#f94144', width: 3 },
+            marker: { size: 10, color: '#023e8a' },
+            name: 'مؤشر الانضباط'
+        };
+
+        const layout = {
+            title: 'تحسن مؤشر الانضباط',
+            font: { family: 'Tajawal', size: 12 },
+            margin: { l: 40, r: 20, t: 40, b: 40 },
+            showlegend: false,
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            xaxis: { showgrid: false },
+            yaxis: { showgrid: true, gridcolor: '#f1f5f9' }
+        };
+
+        const config = { responsive: true, displayModeBar: false };
+        Plotly.newPlot('disciplinePlot', [trace], layout, config);
+
+    </script>
+</body>
+</html>
